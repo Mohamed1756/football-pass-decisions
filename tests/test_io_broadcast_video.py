@@ -99,3 +99,44 @@ def test_split_sides_and_unusable_raise():
     assert [a.provider_id for a in opps] == ["a"]
     with pytest.raises(ValueError):
         split_sides(actors, "X")
+
+
+def _ball(xs):
+    return [[TrackPoint(0.1 * i, x, 34.0, 0.5, False, i > 0) for i, x in enumerate(xs)]]
+
+
+def test_measured_reception_earliest_meeting():
+    from src.core.geometry import PitchPoint
+    from src.io.broadcast_video import measured_reception
+
+    ball = _ball([50.0, 52.0, 54.0, 56.0])
+    pt, dt = measured_reception(ball, PitchPoint(54.5, 34.0), 0.0)
+    assert (pt.x, pt.y) == pytest.approx((54.0, 34.0))
+    assert dt == pytest.approx(0.2)
+
+
+def test_measured_reception_window_and_gap():
+    from src.core.geometry import PitchPoint
+    from src.io.broadcast_video import measured_reception
+
+    assert measured_reception(_ball([80.0]), PitchPoint(54.5, 34.0), 0.0) is None
+    late = [[TrackPoint(1.5, 54.5, 34.0, 0.5, False, False)]]
+    assert measured_reception(late, PitchPoint(54.5, 34.0), 0.0) is None
+
+
+def test_load_freeze_measured_vs_frozen():
+    from src.io.broadcast_video import load_freeze
+
+    tracks = {
+        "recv": [[_pt(0.0, 60.0, 34.0), _pt(0.1, 61.0, 34.0), _pt(0.2, 62.0, 34.0)]],
+        "opp": [[_pt(0.0, 65.0, 34.0), _pt(0.1, 64.0, 34.0), _pt(0.2, 63.0, 34.0)]],
+    }
+    teams = {"recv": "H", "opp": "A"}
+    got = load_freeze(tracks, teams, _ball([55.0, 58.0, 61.0]), "recv", 0.1)
+    assert got.time_source == "measured"
+    assert got.measured[1] == pytest.approx(0.1)
+    assert [a.provider_id for a in got.actors] == ["opp", "recv"]
+    noball = load_freeze(tracks, teams, [], "recv", 0.1)
+    assert noball.time_source == "frozen" and noball.measured is None
+    notarget = load_freeze(tracks, teams, _ball([61.0]), "ghost", 0.1)
+    assert notarget.time_source == "frozen" and notarget.measured is None

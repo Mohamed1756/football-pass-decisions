@@ -122,3 +122,73 @@ def split_sides(
             f"unusable sides: {len(mates)} receiving, {len(opps)} opposing"
         )
     return mates, opps
+
+
+# Reception rule mirrors src/io/idsse._reception_point: first ball
+# position within 2 m of the target inside 1 s of flight. Same numbers,
+# same conditioning; the banked IDSSE pools and this loader agree on
+# what counts as a reception.
+RECEPTION_WINDOW_S: float = 1.0
+RECEPTION_RADIUS_M: float = 2.0
+
+
+@dataclass(frozen=True)
+class BroadcastFreeze:
+    """One scored freeze: actors, omissions, and how time was sourced.
+
+    time_source travels with the row (retention.md precedent: provenance,
+    not input): "measured" where the ball track was seen, "frozen"
+    where the flight equation stands in.
+    """
+
+    actors: Tuple[PressingActor, ...]
+    omitted: Tuple[str, ...]
+    measured: Tuple[PitchPoint, float] | None
+    time_source: str
+
+
+def measured_reception(
+    ball_tracks: Sequence[Sequence[TrackPoint]],
+    target_pos_m: PitchPoint,
+    start_t_s: float,
+    window_s: float = RECEPTION_WINDOW_S,
+    within_m: float = RECEPTION_RADIUS_M,
+) -> Tuple[PitchPoint, float] | None:
+    """Earliest ball sample meeting the target inside the window, if any."""
+    best: TrackPoint | None = None
+    for seg in ball_tracks:
+        for p in seg:
+            dt = p.t_s - start_t_s
+            if dt < -1e-9 or dt > window_s:
+                continue
+            if math.dist((p.x_m, p.y_m), (target_pos_m.x, target_pos_m.y)) > within_m:
+                continue
+            if best is None or p.t_s < best.t_s:
+                best = p
+    if best is None:
+        return None
+    return PitchPoint(best.x_m, best.y_m), best.t_s - start_t_s
+
+
+def load_freeze(
+    tracks: Mapping[str, Sequence[Sequence[TrackPoint]]],
+    teams: Mapping[str, str],
+    ball_tracks: Sequence[Sequence[TrackPoint]],
+    target_pid: str,
+    t_s: float,
+    tol_s: float = 0.05,
+) -> BroadcastFreeze:
+    """Actors plus reception conditioning at one broadcast freeze."""
+    actors, omitted = actors_at_freeze(tracks, teams, t_s, tol_s)
+    target = next((a for a in actors if a.provider_id == target_pid), None)
+    measured = (
+        measured_reception(ball_tracks, target.pos_m, t_s)
+        if target is not None
+        else None
+    )
+    return BroadcastFreeze(
+        tuple(actors),
+        tuple(omitted),
+        measured,
+        "measured" if measured is not None else "frozen",
+    )
