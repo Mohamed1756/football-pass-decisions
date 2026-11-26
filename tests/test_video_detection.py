@@ -76,7 +76,7 @@ def _stadium():
 
 
 def test_boards_rejected_but_lines_kept():
-    from src.video.detection import grass_mask, near_grass
+    from src.video.detection import grass_mask
 
     img = _stadium()
     g = grass_mask(img)
