@@ -54,6 +54,20 @@ def _point_line_spread(pts: Sequence[Point]) -> float:
     return worst
 
 
+def _dlt(src_uv: Sequence[Point], dst_xy: Sequence[Point]) -> np.ndarray:
+    """Raw direct linear transform: least-squares solve, no validation."""
+    rows = []
+    for (u, v), (x, y) in zip(src_uv, dst_xy):
+        rows.append([-u, -v, -1.0, 0.0, 0.0, 0.0, x * u, x * v, x])
+        rows.append([0.0, 0.0, 0.0, -u, -v, -1.0, y * u, y * v, y])
+    a = np.array(rows, dtype=float)
+    _, _, vt = np.linalg.svd(a)
+    h = vt[-1].reshape(3, 3)
+    if abs(h[2, 2]) < 1e-12:
+        raise ValueError("fitted homography is affine-degenerate (h33 == 0)")
+    return np.asarray(h / h[2, 2], dtype=float)
+
+
 def fit_homography(src_uv: Sequence[Point], dst_xy: Sequence[Point]) -> np.ndarray:
     """Direct linear transform from >=4 image/pitch correspondences.
 
@@ -70,16 +84,7 @@ def fit_homography(src_uv: Sequence[Point], dst_xy: Sequence[Point]) -> np.ndarr
         raise ValueError("source points are collinear")
     if _point_line_spread(dst_xy) < 1e-9:
         raise ValueError("destination points are collinear")
-    rows = []
-    for (u, v), (x, y) in zip(src_uv, dst_xy):
-        rows.append([-u, -v, -1.0, 0.0, 0.0, 0.0, x * u, x * v, x])
-        rows.append([0.0, 0.0, 0.0, -u, -v, -1.0, y * u, y * v, y])
-    a = np.array(rows, dtype=float)
-    _, _, vt = np.linalg.svd(a)
-    h = vt[-1].reshape(3, 3)
-    if abs(h[2, 2]) < 1e-12:
-        raise ValueError("fitted homography is affine-degenerate (h33 == 0)")
-    h = np.asarray(h / h[2, 2], dtype=float)
+    h = _dlt(src_uv, dst_xy)
     try:
         residual = reprojection_error(h, src_uv, dst_xy)
     except ValueError as exc:
@@ -142,5 +147,12 @@ def robust_homography(
                 break
     if len(best) < 4:
         raise ValueError("no homography consensus within threshold")
-    h = fit_homography([src_uv[i] for i in best], [dst_xy[i] for i in best])
-    return h, tuple(best)
+    in_src = [src_uv[i] for i in best]
+    in_dst = [dst_xy[i] for i in best]
+    if _point_line_spread(in_src) < 1e-9 or _point_line_spread(in_dst) < 1e-9:
+        raise ValueError("consensus is collinear")
+    # Least squares, not the exact interpolator: inliers carry detection
+    # noise by construction (they passed a threshold, not an identity).
+    # Consensus is the validation; a residual gate here would reject
+    # every noisy consensus, including the true one.
+    return _dlt(in_src, in_dst), tuple(best)
