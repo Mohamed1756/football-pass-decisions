@@ -62,3 +62,37 @@ def test_noisy_gradient_still_found():
     img = np.clip(img, 0, 255).astype(np.uint8)
     lines = detect_lines(img)
     assert len(lines) == 2
+
+
+def _stadium():
+    img = np.zeros((H, W, 3), dtype=np.uint8)
+    img[:, :] = (60, 120, 60)
+    img[0:50, :] = (40, 40, 40)
+    img[10:40, 20:180] = (255, 255, 255)
+    out = img.copy()
+    out[99:102, :] = (255, 255, 255)
+    out[:, 49:52] = (255, 255, 255)
+    return out
+
+
+def test_boards_rejected_but_lines_kept():
+    from src.video.detection import grass_mask, near_grass
+
+    img = _stadium()
+    g = grass_mask(img)
+    assert not g[25, 100]
+    assert g[150, 150]
+    lines = detect_lines(img)
+    assert len(lines) == 2
+    (x, y), = line_intersections(lines, W, H)
+    assert abs(x - 50.0) <= 3.0 and abs(y - 100.0) <= 3.0
+
+
+def test_kit_blobs_dont_form_lines():
+    img = _lines(_flat())
+    img[140:150, 140:150] = (255, 255, 255)
+    assert len(detect_lines(img)) == 2
+
+
+def test_gate_disabled_returns_clutter():
+    assert len(detect_lines(_stadium(), grass_radius_px=None)) > 2

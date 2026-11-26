@@ -18,6 +18,42 @@ Point = Tuple[float, float]
 Line = Tuple[float, float]
 
 
+def grass_mask(img: np.ndarray) -> np.ndarray:
+    """Grass pixels: green-dominant and lit.
+
+    Separates pitch from stands, boards, kits and sky on hue, not
+    brightness (floodlights and stripes shift brightness, not hue).
+    Thresholds from the SNMOT-116 diagnose (frame 56% grass, line
+    neighborhoods off-grass at median 0.0).
+    """
+    if img.ndim != 3 or img.shape[2] != 3:
+        raise ValueError(f"expected HxWx3 uint8, got shape {img.shape}")
+    px = img.astype(np.int16)
+    r, g, b = px[:, :, 0], px[:, :, 1], px[:, :, 2]
+    out: np.ndarray = (g > r + 15) & (g > b + 15) & (g >= 80)
+    return out
+
+
+def near_grass(grass: np.ndarray, radius_px: float) -> np.ndarray:
+    """Dilation of the grass mask by radius: box sum via integral image."""
+    if radius_px <= 0:
+        return grass
+    r = int(math.ceil(radius_px))
+    h, w = grass.shape
+    padded = np.zeros((h + 2 * r + 1, w + 2 * r + 1), dtype=np.int32)
+    padded[1 : 1 + h + 2 * r, 1 : 1 + w + 2 * r] = np.pad(grass.astype(np.int32), r)
+    integ = padded.cumsum(axis=0).cumsum(axis=1)
+    yy, xx = np.mgrid[0:h, 0:w]
+    box = (
+        integ[yy + 2 * r + 1, xx + 2 * r + 1]
+        - integ[yy, xx + 2 * r + 1]
+        - integ[yy + 2 * r + 1, xx]
+        + integ[yy, xx]
+    )
+    out: np.ndarray = box > 0
+    return out
+
+
 def white_mask(img: np.ndarray) -> np.ndarray:
     """near-white pixels: low saturation and bright.
 
@@ -51,14 +87,19 @@ def detect_lines(
     theta_step_deg: float = 1.0,
     min_frac: float = 0.4,
     min_abs_votes: int = 50,
+    grass_radius_px: float | None = 8.0,
 ) -> List[Line]:
     """Hough lines through white pixels: (rho_px, theta_rad), NMS'd.
 
-    Peak threshold is relative to the accumulator max (exposure-proof)
-    with an absolute floor so blank frames yield nothing instead of
-    noise. theta 1-degree steps; rho 1 px.
+    Voters are white pixels within grass_radius_px of grass (boards,
+    kits, stands vote nowhere): None disables the gate. Peak threshold
+    is relative to the accumulator max (exposure-proof) with an
+    absolute floor so blank frames yield nothing instead of noise.
+    theta 1-degree steps; rho 1 px.
     """
     mask = white_mask(img)
+    if grass_radius_px is not None:
+        mask = mask & near_grass(grass_mask(img), grass_radius_px)
     ys, xs = np.nonzero(mask)
     h, w = mask.shape
     thetas = np.deg2rad(np.arange(0.0, 180.0, theta_step_deg))
