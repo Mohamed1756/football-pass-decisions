@@ -145,6 +145,7 @@ def main() -> None:
                     "event_uuid": p.event_uuid,
                     "period": p.period,
                     "complete": p.complete,
+                    "pass_kind": p.pass_kind,
                     "n_outlets": len(outlet_idx),
                     "n_viable": av.n_viable,
                     "entropy_bits": av.entropy_bits,

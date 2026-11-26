@@ -204,3 +204,29 @@ def test_timestamp_parsing():
     assert _parse_timestamp("45:00.0") == 2700.0
     assert _parse_timestamp(None) == 0.0
     assert _parse_timestamp("bogus") == 0.0
+
+
+def test_pass_kind_tagged_but_open_play_kept(tmp_path):
+    p = tmp_path / "ev3.json"
+    _write(
+        str(p),
+        [
+            {
+                "id": "r",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:01:00.000",
+                "location": [60.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "type": {"name": "Recovery"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+        ],
+    )
+    (row,) = _read_passes(str(p))
+    assert row.pass_kind == "Recovery"
+    assert row.complete is True

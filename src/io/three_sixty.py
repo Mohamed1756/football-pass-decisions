@@ -58,6 +58,7 @@ class SBPass:
     end_pos_m: Tuple[float, float]
     complete: bool
     period: int
+    pass_kind: str = "?"
 
 
 def _parse_timestamp(ts: object) -> float:
@@ -138,6 +139,7 @@ def _read_passes(path: str) -> List[SBPass]:
                 end_pos_m=(ex, ey),
                 complete=complete,
                 period=int(e.get("period", 0) or 0),
+                pass_kind=str((pb.get("type") or {}).get("name", "?")),
             )
         )
     return out
