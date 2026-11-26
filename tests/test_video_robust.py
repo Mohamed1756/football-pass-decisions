@@ -56,3 +56,10 @@ def test_robust_collinear_raises():
     dst = [(10.0, 5.0), (20.0, 5.0), (30.0, 5.0), (40.0, 5.0), (50.0, 5.0)]
     with pytest.raises(ValueError):
         robust_homography(src, dst, seed=7)
+
+
+def test_robust_tolerates_noisy_consensus():
+    noisy_dst = [(x + 0.01, y - 0.01) for x, y in CLEAN_DST]
+    h, inliers = robust_homography(CLEAN_SRC, noisy_dst, seed=7)
+    assert set(inliers) == set(range(8))
+    assert h.shape == (3, 3)
