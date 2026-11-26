@@ -103,6 +103,88 @@ def test_ground_filter_and_outcome_default(tmp_path):
     assert r.end_pos_m == (90.0 / 120.0 * 105.0, 40.0 / 80.0 * 68.0)
 
 
+def test_unsuccessful_vocab_kept_and_set_pieces_dropped(tmp_path):
+    p = tmp_path / "ev2.json"
+    _write(
+        str(p),
+        [
+            {
+                "id": "ok",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:01:00.000",
+                "location": [60.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+            {
+                "id": "inc",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:02:00.000",
+                "location": [60.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "outcome": {"name": "Incomplete"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+            {
+                "id": "out",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:03:00.000",
+                "location": [60.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "outcome": {"name": "Out"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+            {
+                "id": "ck",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:04:00.000",
+                "location": [10.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "type": {"name": "Corner"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+            {
+                "id": "fk",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:05:00.000",
+                "location": [70.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "type": {"name": "Free Kick"},
+                    "outcome": {"name": "Incomplete"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+        ],
+    )
+    rows = _read_passes(str(p))
+    assert [r.event_uuid for r in rows] == ["ok", "inc", "out"]
+    assert [r.complete for r in rows] == [True, False, False]
+
+
 def test_choose_outlet_excludes_actor_and_measures():
     from src.io.three_sixty import FrozenOutlet
 
@@ -122,3 +204,29 @@ def test_timestamp_parsing():
     assert _parse_timestamp("45:00.0") == 2700.0
     assert _parse_timestamp(None) == 0.0
     assert _parse_timestamp("bogus") == 0.0
+
+
+def test_pass_kind_tagged_but_open_play_kept(tmp_path):
+    p = tmp_path / "ev3.json"
+    _write(
+        str(p),
+        [
+            {
+                "id": "r",
+                "type": {"name": "Pass"},
+                "team": {"name": "Home"},
+                "period": 1,
+                "timestamp": "00:01:00.000",
+                "location": [60.0, 40.0],
+                "pass": {
+                    "recipient": {"name": "R"},
+                    "height": {"name": "Ground Pass"},
+                    "type": {"name": "Recovery"},
+                    "end_location": [90.0, 40.0],
+                },
+            },
+        ],
+    )
+    (row,) = _read_passes(str(p))
+    assert row.pass_kind == "Recovery"
+    assert row.complete is True

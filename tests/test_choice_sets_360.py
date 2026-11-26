@@ -15,21 +15,21 @@ POOL_PATH = "data/pooled/sb360_laliga_choice_sets.pkl"
 
 def test_360_pool_pinned():
     rows = pickle.load(open(POOL_PATH, "rb"))
-    assert len(rows) == 26906
+    assert len(rows) == 28255
     assert len({r["match"] for r in rows}) == 35
-    assert sum(1 for r in rows if r["chosen_rank"] == 0) == 11602
-    assert sum(1 for r in rows if r["chosen_rank"] <= 1) == 18129
-    assert sum(1 for r in rows if r["verify_ok"]) == 17320
+    assert sum(1 for r in rows if r["chosen_rank"] == 0) == 11657
+    assert sum(1 for r in rows if r["chosen_rank"] <= 1) == 18460
+    assert sum(1 for r in rows if r["verify_ok"]) == 17716
 
 
 def test_360_load_gradient_pinned():
     rows = pickle.load(open(POOL_PATH, "rb"))
     bins = {"<=7": (0, 7), "8": (8, 8), "9": (9, 9), ">=10": (10, 99)}
     expect = {
-        "<=7": (17630, 8332),
-        "8": (5383, 2009),
-        "9": (3683, 1231),
-        ">=10": (210, 30),
+        "<=7": (18676, 8389),
+        "8": (5564, 2006),
+        "9": (3778, 1231),
+        ">=10": (237, 31),
     }
     shares = []
     for name, (lo, hi) in bins.items():
@@ -42,17 +42,17 @@ def test_360_load_gradient_pinned():
 def test_360_set_size_top2_pinned():
     rows = pickle.load(open(POOL_PATH, "rb"))
     assert (
-        abs(sum(1 for r in rows if r["chosen_rank"] <= 1) / len(rows) - 0.6738) < 1e-4
+        abs(sum(1 for r in rows if r["chosen_rank"] <= 1) / len(rows) - 0.6533) < 1e-4
     )
     big = [r for r in rows if r["n_outlets"] >= 3]
-    assert len(big) == 26801
-    assert abs(sum(1 for r in big if r["chosen_rank"] <= 1) / len(big) - 0.6725) < 1e-4
+    assert len(big) == 28123
+    assert abs(sum(1 for r in big if r["chosen_rank"] <= 1) / len(big) - 0.6517) < 1e-4
 
 
 def test_360_value_identity_pinned():
     rows = pickle.load(open(POOL_PATH, "rb"))
     have = [r for r in rows if any(v is not None for v in r["values"])]
-    assert len(have) == 16355
+    assert len(have) == 17456
 
     def rank0(vals):
         return sorted(range(len(vals)), key=lambda i: vals[i], reverse=True)[0]
@@ -63,5 +63,5 @@ def test_360_value_identity_pinned():
         if r["chosen_idx"] == rank0([v if v is not None else -1 for v in r["values"]])
     )
     nm = sum(1 for r in have if r["chosen_rank"] == 0)
-    assert nv == 5824
-    assert nm == 7022
+    assert nv == 5936
+    assert nm == 7075

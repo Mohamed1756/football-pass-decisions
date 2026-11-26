@@ -26,6 +26,17 @@ SB_H: float = 80.0
 # in the frame); distances above this are counted, never silently kept.
 RECIPIENT_VERIFY_M: float = 5.0
 
+# Set-piece executions are a different distribution (scripts/audit_setpieces.py:
+# 1.7-4.3% of ground passes at ~0 fail vs 0.05-0.10 open play): never pooled
+# here. Recovery/Interception are open-play phase markers, kept.
+SET_PIECE_PASS_TYPES: Tuple[str, ...] = (
+    "Corner",
+    "Free Kick",
+    "Goal Kick",
+    "Kick Off",
+    "Throw In",
+)
+
 
 @dataclass(frozen=True)
 class FrozenOutlet:
@@ -47,6 +58,7 @@ class SBPass:
     end_pos_m: Tuple[float, float]
     complete: bool
     period: int
+    pass_kind: str = "?"
 
 
 def _parse_timestamp(ts: object) -> float:
@@ -93,7 +105,7 @@ def _read_freeze(path: str) -> Dict[str, List[FrozenOutlet]]:
 
 
 def _read_passes(path: str) -> List[SBPass]:
-    """Ground passes with a named recipient and an outcome."""
+    """Open-play ground passes with a named recipient and an outcome."""
     with open(path) as f:
         events = json.load(f)
     out: List[SBPass] = []
@@ -105,9 +117,12 @@ def _read_passes(path: str) -> List[SBPass]:
             continue
         if pb.get("height", {}).get("name", "Ground Pass") != "Ground Pass":
             continue
-        outcome = pb.get("outcome", {}).get("name", "Successful")
-        if outcome not in ("Successful", "Unsuccessful"):
+        if (pb.get("type") or {}).get("name") in SET_PIECE_PASS_TYPES:
             continue
+        # StatsBomb marks only unsuccessful passes (Incomplete, Out,
+        # Pass Offside, Unknown across all five leagues); success is the
+        # absent key. Any present outcome means the execution failed.
+        complete = (pb.get("outcome") or {}).get("name") is None
         loc = e.get("location") or [None, None]
         end = pb.get("end_location") or [None, None]
         if None in loc or None in end:
@@ -122,8 +137,9 @@ def _read_passes(path: str) -> List[SBPass]:
                 timestamp_s=_parse_timestamp(e.get("timestamp")),
                 passer_pos_m=(sx, sy),
                 end_pos_m=(ex, ey),
-                complete=outcome == "Successful",
+                complete=complete,
                 period=int(e.get("period", 0) or 0),
+                pass_kind=str((pb.get("type") or {}).get("name", "?")),
             )
         )
     return out

@@ -33,12 +33,12 @@ pool fits, not the person (passer-trait null stands at corr 0.01–0.02).
   Pinned in test_choice_shares.
 - Unconditioned on choice-set size in the five-league pool: rows carry
   (margin, rank, complete) with no n_outlets. Resolved separately on
-  LaLiga 2020/21 360 (26,906 in-frame sets, scripts/label_360_choice_sets.py):
-  top-2 is 0.674 overall and 0.673 on ≥3-outlet sets — the mechanical
-  small-set mass is 105 rows, moving the headline 0.001. The 0.677
+  LaLiga 2020/21 360 (28,255 in-frame sets, scripts/label_360_choice_sets.py):
+  top-2 is 0.653 overall and 0.652 on ≥3-outlet sets — the mechanical
+  small-set mass is 132 rows, moving the headline 0.002. The 0.677
   upper bound was conservative by construction; the measured mass is
-  negligible because tiny sets are rare (91 two-outlet sets at 1.00).
-  Pinned in test_choice_sets_360. In-frame sets average 7.3 outlets vs
+  negligible because tiny sets are rare (113 two-outlet sets at 1.00).
+  Pinned in test_choice_sets_360. In-frame sets average 7.2 outlets vs
   10.0 full-pitch IDSSE — levels stay non-comparable, shapes compare.
 
 ## What the fit banked
@@ -49,7 +49,7 @@ IDSSE keeps the passer-trait null. Deleted: GRNN joint models
 (can't run), passer-trait models (nulled, retry at triple digits),
 zone/spread splits (don't bin what isn't there).
 
-## Load conditioning (IDSSE full sets, n=1,160; LaLiga 360 in-frame, n=26,906)
+## Load conditioning (IDSSE full sets, n=1,160; LaLiga 360 in-frame, n=28,255)
 
 Unblocked by scripts/label_choice_sets.py: every tracked teammate
 scored as an outlet at the pass frame (frozen margins, passer
@@ -64,10 +64,10 @@ Rank-0 share by viable size: 0.53 (≤7, n=240) → 0.18 (8) → 0.16
 low load and fall to it at high load. Pinned in
 test_choice_sets_table. Single environment (7 matches, short-pass
 selected): the gradient is established, its portability is not.
-Replicated on LaLiga 2020/21 360 (26,906 in-frame sets, nearest-to-end
-recipient mapping, verify p50 3.8 m): rank-0 share 0.47 (≤7, n=17,630)
-→ 0.37 (8) → 0.33 (9) → 0.14 (≥10, n=210), monotone. Same shape, higher
-floor — in-frame sets are smaller and safer (chosen rank-0 0.431,
+Replicated on LaLiga 2020/21 360 (28,255 in-frame sets, nearest-to-end
+recipient mapping, verify p50 4.0 m): rank-0 share 0.45 (≤7, n=18,676)
+→ 0.36 (8) → 0.33 (9) → 0.13 (≥10, n=237), monotone. Same shape, higher
+floor — in-frame sets are smaller and safer (chosen rank-0 0.413,
 matching the 0.41–0.44 headline). Pinned in test_choice_sets_360.
 ## Luce-McFadden tried, not banked
 
