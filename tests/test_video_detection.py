@@ -84,7 +84,7 @@ def test_boards_rejected_but_lines_kept():
     assert g[150, 150]
     lines = detect_lines(img)
     assert len(lines) == 2
-    (x, y), = line_intersections(lines, W, H)
+    ((x, y),) = line_intersections(lines, W, H)
     assert abs(x - 50.0) <= 3.0 and abs(y - 100.0) <= 3.0
 
 
