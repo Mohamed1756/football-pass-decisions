@@ -207,9 +207,14 @@ environment) not run — moot until the base form earns its slot.
   goldens; loader (`src/io/broadcast_video.py`) scores both arrival paths
   on synthetic freezes. Full-path error vs TRACAB truth via synthetic
   static camera (J03WPY, n=13,200): median 0.081/0.153/0.482 m at 1/2/5 px
-  noise, 100% coverage, no crashes. Pixel noise assumed Gaussian (swept,
-  never tuned); camera static by contract. Provider comparison blocked
-  (SkillCorner raw absent, no vendor): the disagreement bound is
+  noise, 100% coverage, no crashes. Real-annotation H check
+  (SN-Calibration, 30 frames, T-junction correspondences): 23/30 frames
+  fittable, median 0.80x the 0.5 m bar (363/661 within) with a heavy tail
+  (p90 3.8x) — passes, uncomfortably. Classical detection fails the same
+  frames (median 90 px off annotated lines: boards, not markings), so
+  end-to-end waits on the learned detector. Pixel noise assumed Gaussian
+  (swept, never tuned); camera static by contract. Provider comparison
+  blocked (SkillCorner raw absent, no vendor): the disagreement bound is
   unmeasured, so no synthetic number enters any default — the 0.5 m
   tolerance cites the tracking degrade only.
 - Unknown-facing at 360 scale means every presser pays the floor.
