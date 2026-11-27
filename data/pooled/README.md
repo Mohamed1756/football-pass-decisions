@@ -23,6 +23,12 @@ pool-writing commands exist in-repo (`scripts/label_retention.py`,
   slices), but each pool also needs unbanked logic on top (team join +
   live-presser margins, drag-rematch extraction): no banking script is
   banked for any of them.
+- Version drift (recorded 2026-11-27, not fixed): current opendata
+  (post Sep-2026 dynamic-events-v3 refresh) yields 15,998 possession
+  passes over the 20 matches vs 14,822 banked — uniform +7.3% across
+  all matches at identical outcome mix (15.8% vs 16.0% fail), i.e. a
+  repo re-cut, not a hidden filter. Banked pools stand as frozen
+  snapshots; any re-bank from current raw takes new counts end to end.
 - Frozen reference inputs: `frozen_five_leagues.pkl` — no StatsBomb
   360 loader exists here. Kept auditable by the counts and edge
   values printed below; LOLO pins the artifact, not a regenerable
