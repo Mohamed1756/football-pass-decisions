@@ -23,7 +23,7 @@ untriggered builds; the last twenty turns are the reason for this rule.
 
 - `pysport/idsse-data` file count (today: 21 XML, 7 matches).
 - `SkillCorner/opendata-bodypose` file list (today: 2 matches).
-- SkillCorner opendata match count (today: 10 broadcast + 2 pose).
+- SkillCorner opendata match count (today: 20 broadcast matches via LFS + 2 pose; fetch with scripts/fetch_skillcorner.py).
 - SoccerNet SN-GSR data release (annotated full halves + game mapping): unblocks per-game H validation without manual seeds.
 - Any post-deployment pool: run `scripts/evaluate.py` against it first;
   a FAIL is the recalibration trigger, not a build order.
