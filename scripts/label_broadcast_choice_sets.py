@@ -88,9 +88,11 @@ def main() -> None:
             if not mates or not opps or p.target_id not in mates:
                 continue
             cands = rev.get(p.passer, [])
+            passer_pid = None
             is_fallback = False
             if len(cands) == 1 and cands[0] in mates and cands[0] != p.target_id:
                 mates.pop(cands[0])
+                passer_pid = cands[0]
             else:
                 is_fallback = True
                 fallback += 1
@@ -151,6 +153,9 @@ def main() -> None:
                     "outlet_pids": outlet_pids,
                     "passer_fallback": is_fallback,
                     "meet_lag_frames": meet,
+                    "passer": p.passer,
+                    "passer_team": p.passer_team,
+                    "passer_id": passer_pid,
                 }
             )
             kept += 1

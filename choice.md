@@ -142,6 +142,21 @@ fail at 0.345 vs 0.077 for met — the gradient is substantially
 non-arrivals, and the choice instrument prices them in. Pinned in
 test_broadcast_choice_sets.
 
+## Passer traits (broadcast, n=192 with n>=20)
+
+Pre-registered bar, two parts: (i) count of passers whose Wilson 95%
+CI clears uniform 0.10 must beat Bin(192, 0.025) noise (expect ~5),
+and (ii) the rank-0-rate vs completion correlation must clear 0.
+Result: (i) 24 passers clear it (p < 1e-4 under the null) but 12 are
+goalkeepers and 9 more are center-backs — constrained distributors,
+not choosers; (ii) r = 0.101, 95% CI [-0.042, 0.239], includes 0.
+Verdict: null stands. Choosing the safest outlet more often does not
+buy completions, on broadcast any more than on IDSSE — and the one
+place it looks otherwise is the goalmouth. `scripts/choice_traits.py`
+recomputes everything (seeded); passer identity rides in the banked
+rows (`passer`, `passer_team`, `passer_id`; 41 ambiguous fallbacks
+excluded, 2 cross-team name collisions kept separate).
+
 ## Edge
 
 Conditions on the freeze (gate 0 describes it) and precedes arrival
