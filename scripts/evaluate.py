@@ -38,6 +38,24 @@ CHECKS = [
     ("gate2", "360 pool pinned", "tests.test_choice_sets_360", "test_360_pool_pinned"),
     (
         "gate2",
+        "broadcast choice pool pinned",
+        "tests.test_broadcast_choice_sets",
+        "test_broadcast_choice_pool_pinned",
+    ),
+    (
+        "gate2",
+        "broadcast choice gradient",
+        "tests.test_broadcast_choice_sets",
+        "test_broadcast_choice_gradient_monotone",
+    ),
+    (
+        "gate2",
+        "broadcast rank-0 near uniform",
+        "tests.test_broadcast_choice_sets",
+        "test_broadcast_rank0_is_uniform_plus_noise",
+    ),
+    (
+        "gate2",
         "360 load gradient",
         "tests.test_choice_sets_360",
         "test_360_load_gradient_pinned",
@@ -59,6 +77,18 @@ CHECKS = [
         "decile risk monotone",
         "tests.test_pressing_calibration",
         "test_decile_risk_monotone_fitted_gradient",
+    ),
+    (
+        "gate3",
+        "broadcast targeted pool shape",
+        "tests.test_pooled_evidence",
+        "test_canonical_targeted_pool_shape",
+    ),
+    (
+        "gate3",
+        "team join recovers banked",
+        "tests.test_pooled_evidence",
+        "test_team_join_recovers_banked_counts",
     ),
     (
         "gate4",
