@@ -127,6 +127,21 @@ mean regret rises 0.093 → 0.168 → 0.194 → 0.245. B-residual mean
 0.193 vs margin-rank-0 0.104. Definitions pinned in
 test_choice_credit; aggregates printed by the script.
 
+## Broadcast choice (full-pitch sets, n=15,951)
+
+Banked by `scripts/label_broadcast_choice_sets.py` from 20 A-League
+matches (10 Hz broadcast tracking, provider targeted receivers as
+ground-truth choices — no nearest-to-end guessing). Every set holds
+all 10 teammates: full-pitch like IDSSE, measured like nothing else.
+Rank-0 choice 0.107 — at uniform (1/10), far below the 360 in-frame
+0.41–0.44 (uniform 1/3): the headline was a set-size artifact.
+Top-2 0.367 vs 0.20 uniform keeps real choice skill. Fail rate rises
+monotone with chosen rank: 0.044 at rank 0 to 0.413 at rank 6+
+(n=1,709 → 3,163). Unmet balls (no within-2 m meeting in 4 s, 31%)
+fail at 0.345 vs 0.077 for met — the gradient is substantially
+non-arrivals, and the choice instrument prices them in. Pinned in
+test_broadcast_choice_sets.
+
 ## Edge
 
 Conditions on the freeze (gate 0 describes it) and precedes arrival
