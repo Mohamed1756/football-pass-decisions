@@ -9,7 +9,11 @@ quantities live in src/models/pressing/calibration.py instead.
 from __future__ import annotations
 
 # Assumed simple visual-reaction floor (conventional 200-300 ms athlete
-# range; no paper claims this exact value).
+# range; no paper claims this exact value). Retained as
+# measured-supported: IDSSE turn-in median 0.38 s (n=58 turners;
+# 871 already-oriented with reaction-only latency unobserved, 44
+# stationary keep the floor; `idsse_presser_latency.pkl`). Swap test
+# confirms the 0.25 floor jointly predicts point-arrival about right.
 HUMAN_REACTION_FLOOR_S: float = 0.25
 
 # Receiver first-touch latency. Time-to-control concept from
@@ -29,6 +33,12 @@ PASS_TURF_ROLLING_DECELERATION_MSS: float = 2.45
 # Presser sprint acceleration profile. Force-velocity profiling method from
 # Morin et al. (2016, simple field method for sprint F-v-P; extended in
 # Samozino et al. 2021, Scand J Med Sci Sports). 3.5 m/s^2 burst and
-# 8.5 m/s cap are assumed team-sport values, not a measured cohort.
+# 8.5 m/s cap are assumed team-sport values, not a measured cohort —
+# rejected as a description of the consumed population (nearest-two
+# effective accel 0.55/0.32, cap p95 6.08 unobserved;
+# `idsse_presser_profile.pkl`), but RETAINED: the measured replacement
+# (pooled median 0.37) breaks the pinned gradient shape and moves the
+# 0.5 m residual away from 0 (0.256 vs 0.100; `test_presser_swap`).
+# Capacity model for the race, not a behavior average.
 PRESSER_MAX_BURST_ACCEL_MSS: float = 3.5
 PRESSER_SPRINT_MAX_SPEED_MS: float = 8.5

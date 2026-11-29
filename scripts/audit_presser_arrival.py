@@ -2,8 +2,10 @@
 
 Baseline for the t_press measurement plan: for every banked IDSSE
 reception, predicted t_press (current code, live_pressers + measured
-flight — same call as scripts/label_retention.py) vs observed time for
-the predicted presser to reach the intercept, straight from tracking.
+flight — same call as scripts/label_retention.py; banked as pred_s)
+vs observed time for the predicted presser to reach the intercept,
+straight from tracking. Residual pred-obs is the t_press error, which
+equals the margin error (t_ball cancels).
 
 Pre-registered, no fitting:
 - contest radius 2.0 m (same gate as the touch rule — one convention).

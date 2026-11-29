@@ -192,9 +192,13 @@ environment) not run — moot until the base form earns its slot.
   at 2 / 1 / 0.5 m (n=441/241/125), point-extrapolated bias ≈ 0.
   Turn-in latency (model's pick, movers, n=1,116): 871 already
   oriented, 58 turn-ins median 0.380 s, 44 stationary keep the floor.
-  The 0.25 s floor plus sprint form jointly predict point-arrival
-  about right — the swap decision at slice 3 now leans retain, with
-  measured support instead of assumption.
+  Swap adjudicated RETAIN (`test_presser_swap`, margins banked in
+  `idsse_presser_swap_margins.pkl`): measured accel (pooled median
+  0.37) breaks the pinned shape (d1 0.353 vs 0.397, d1-d4 monotone
+  lost) and moves the 0.5 m residual away from 0 (0.256 vs 0.100);
+  floor sensitivity (0.38) is worse still (0.386). Constants stay,
+  relabeled measured-supported: capacity model for the race, not a
+  behavior average.
 - 7-match measured pool (n=1,160, live pressers, observed times, pooled
   deciles): d1 0.40 falling to d10 0.01, monotone d1→d4 with a d5/d6
   bump (0.10/0.12 on n=116 each), then falling. Shape holds at
