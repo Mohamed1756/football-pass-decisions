@@ -58,6 +58,14 @@ leads at T=2 and T=4 as well (pass-within-T 0.503/0.806 all receptions,
   choice sets shows |corr| < 0.10 of hold with viable size and
   effective options, bin medians flat 2.04–2.52 s
   (test_load_hold). Load predicts which outlet, not when the ball moves.
+  Broadcast replication (11,034 receptions, 20 A-League matches,
+  `skillcorner_holds_labeled.pkl`): same shape, slower clock. Mid
+  fastest (2.90 s vs 3.00 def, 3.20 att); pass exits dominate
+  (0.72–0.79 everywhere); overall median 3.0 s vs IDSSE 2.16 s.
+  Pass-in-3 s: mid 0.43, def 0.39, att 0.35. Pinned in
+  `test_broadcast_holds` (ordering + sanity band only — IDSSE levels
+  are the calibrated ones; the broadcast clock runs on a different
+  league's tempo).
 
 ## What the fit banked
 
