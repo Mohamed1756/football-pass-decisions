@@ -187,11 +187,14 @@ environment) not run — moot until the base form earns its slot.
   against the [2.5, 4.5] bar; sustained-peak p95 6.08 m/s, so the cap
   is unobserved in the 1 s short-pass window and stays assumed.
   Typical closers peak at 3.3 m/s — the population mixes committers
-  and positioners (20% move away at the event). Naive medians are not
-  installed: they point the wrong way against the +0.353 s residual
-  yardstick, whose 2 m contest radius accounts for most of it
-  (2 m at 3-6 m/s ≈ 0.3-0.6 s). Radius sweep then latency fit next;
-  the swap decision waits on the corrected yardstick.
+  and positioners (20% move away at the event). Radius sweep confirms
+  the yardstick was the artifact: residual +0.353 / +0.193 / +0.100 s
+  at 2 / 1 / 0.5 m (n=441/241/125), point-extrapolated bias ≈ 0.
+  Turn-in latency (model's pick, movers, n=1,116): 871 already
+  oriented, 58 turn-ins median 0.380 s, 44 stationary keep the floor.
+  The 0.25 s floor plus sprint form jointly predict point-arrival
+  about right — the swap decision at slice 3 now leans retain, with
+  measured support instead of assumption.
 - 7-match measured pool (n=1,160, live pressers, observed times, pooled
   deciles): d1 0.40 falling to d10 0.01, monotone d1→d4 with a d5/d6
   bump (0.10/0.12 on n=116 each), then falling. Shape holds at

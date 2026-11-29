@@ -94,13 +94,16 @@ def audit_match(m: str) -> list:
             rows.append({"closed": None})
             continue
         pid = tid_of[res.best_presser_id]
-        obs = None
+        obs = {2.0: None, 1.0: None, 0.5: None}
         for f in range(p.start_frame + 1, p.start_frame + WINDOW_FRAMES + 1):
             pos = frames.get(f, {}).get(pid)
             if pos is None:
                 continue
-            if math.dist(pos, (end_pos.x, end_pos.y)) <= CONTEST_M:
-                obs = (f - p.start_frame) / FRAME_HZ
+            d = math.dist(pos, (end_pos.x, end_pos.y))
+            for rad in obs:
+                if obs[rad] is None and d <= rad:
+                    obs[rad] = (f - p.start_frame) / FRAME_HZ
+            if all(v is not None for v in obs.values()):
                 break
         rows.append(
             {
@@ -108,8 +111,10 @@ def audit_match(m: str) -> list:
                 "start_frame": p.start_frame,
                 "complete": p.complete,
                 "pred_s": res.t_press_s,
-                "obs_s": obs,
-                "closed": obs is not None,
+                "obs_s": obs[2.0],
+                "obs_1m_s": obs[1.0],
+                "obs_05m_s": obs[0.5],
+                "closed": obs[2.0] is not None,
             }
         )
     return rows
@@ -144,6 +149,10 @@ def main() -> None:
         print(
             f"pred t_press median closed={statistics.median([r['pred_s'] for r in closed]):.3f}"
         )
+    for key in ("obs_1m_s", "obs_05m_s"):
+        sub = [r for r in scored if r[key] is not None]
+        rr = [r["pred_s"] - r[key] for r in sub]
+        print(f"{key}: n={len(sub)} residual median={statistics.median(rr):.3f}")
     if open_:
         print(
             f"pred t_press median open={statistics.median([r['pred_s'] for r in open_]):.3f}"

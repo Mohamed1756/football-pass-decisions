@@ -16,7 +16,17 @@ def test_audit_pool_shape():
     rows = _rows()
     assert len(rows) == 1160
     assert all(
-        set(r) == {"match", "start_frame", "complete", "pred_s", "obs_s", "closed"}
+        set(r)
+        == {
+            "match",
+            "start_frame",
+            "complete",
+            "pred_s",
+            "obs_s",
+            "obs_1m_s",
+            "obs_05m_s",
+            "closed",
+        }
         for r in rows
     )
     # Same conditioning as the retention pool: identical join keys.
@@ -42,3 +52,9 @@ def test_audit_baseline_numbers():
     assert round(resid[3 * len(resid) // 4], 3) == 0.520
     assert round(statistics.median([r["pred_s"] for r in closed]), 3) == 0.950
     assert round(statistics.median([r["pred_s"] for r in open_]), 3) == 1.715
+    # Radius sweep (slice 2 step 0): residual halves with radius —
+    # the 2 m yardstick was mostly contest-radius artifact.
+    for key, n, med in (("obs_1m_s", 241, 0.193), ("obs_05m_s", 125, 0.100)):
+        sub = [r["pred_s"] - r[key] for r in scored if r[key] is not None]
+        assert len(sub) == n
+        assert round(statistics.median(sub), 3) == med
