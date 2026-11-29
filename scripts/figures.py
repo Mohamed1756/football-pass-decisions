@@ -1,8 +1,8 @@
 """Banked-figure builder: SVG from pinned test constants, no raw needed.
 
-Each generated figure (8-12 plus L1 13a-d) reads its numbers from the
+Each generated figure (3, 8-12 plus L1 13a-d) reads its numbers from the
 test or pool that pins them, so a generated figure can never drift
-from the evidence. Frozen figures (1, 3, 5, 6, 7) have no builder;
+from the evidence. Frozen figures (1, 5, 6, 7) have no builder;
 see data/pooled/README Figure provenance. Run on demand, not in CI.
 """
 
@@ -306,6 +306,113 @@ def choice_shares() -> str:
     return "\n".join(parts)
 
 
+# (team key, display name, color, radius, label anchor, dx, dy) — anchor
+# positions copied from the frozen figure; points are recomputed below.
+_TEAM_STYLE = [
+    ("Melbourne City", "Melbourne City", "#0969da", 7, "start", 12, 4),
+    ("Western Sydney", "Western Sydney", "#1a7f37", 6, "end", -12, 20),
+    ("Brisbane FC", "Brisbane FC", "#57606a", 6, "start", 12, 4),
+    ("Sydney FC", "Sydney FC", "#57606a", 6, "end", -12, 20),
+    ("Melbourne V FC", "Melbourne V FC", "#57606a", 6, "end", -12, 20),
+    ("Wellington P FC", "Wellington P FC", "#57606a", 6, "start", 12, 4),
+    ("Newcastle", "Newcastle", "#57606a", 6, "end", -12, 20),
+    ("Auckland FC", "Auckland FC", "#cf222e", 7, "end", -12, 20),
+    ("Adelaide United", "Adelaide Utd", "#57606a", 6, "start", 12, 4),
+    ("CC Mariners", "CC Mariners", "#57606a", 6, "end", -48, 4),
+    ("Perth Glory", "Perth Glory", "#cf222e", 6, "start", 12, 4),
+    ("Western United", "Western Utd", "#cf222e", 7, "start", 12, 20),
+    ("Macarthur FC", "Macarthur FC", "#cf222e", 6, "start", 12, 4),
+]
+
+
+def team_fingerprints() -> str:
+    """Gate-3 team fingerprints: median margin vs base incompletion rate.
+
+    Reads the banked team pool (join pinned by test_pooled_evidence);
+    same layout as the frozen fig3, points recomputed on all 14,822 rows.
+    """
+    import json
+    import pickle
+    import statistics
+    from collections import defaultdict
+
+    with open("data/pooled/skillcorner_team_margins.pkl", "rb") as f:
+        fp = pickle.load(f)
+    with open("data/pooled/match_teams.json") as f:
+        meta = json.load(f)
+    teams: dict = defaultdict(list)
+    for (mid, side), rows in fp.items():
+        teams[meta[mid][side]].extend(rows)
+
+    def x(v: float) -> float:
+        return 150 + (v - 0.4) / 0.45 * 420
+
+    def y(v: float) -> float:
+        return 184 + (v - 0.10) / 0.12 * 330
+
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img">',
+        "<title>Team fingerprints: decision vs execution</title>",
+        "<desc>Scatter of 13 A-League teams: x is median attempted margin (decision), y is base incompletion rate (execution).</desc>",
+        '<text x="500" y="34" text-anchor="middle" font-size="22" fill="#24292f">Decisions vs finishing, by team</text>',
+        '<text x="500" y="58" text-anchor="middle" font-size="14" fill="#57606a">A-League 24/25, SkillCorner broadcast tracking, n=14,822 plotted labeled passes · right = safer choices, down = better finishing</text>',
+        "",
+        '<rect x="90" y="90" width="560" height="420" fill="none" stroke="#d0d7de" stroke-width="1.5"/>',
+        "",
+        '<g font-size="13" fill="#57606a" text-anchor="middle">',
+        '    <text x="150" y="530">0.4</text><text x="290" y="530">0.55</text><text x="430" y="530">0.7</text><text x="570" y="530">0.85</text>',
+        "</g>",
+        '<text x="370" y="554" text-anchor="middle" font-size="14" fill="#57606a">median attempted cushion, s (safer choice &#8594;)</text>',
+        "",
+        '<g font-size="13" fill="#57606a" text-anchor="end">',
+        '    <text x="82" y="514">0.22</text><text x="82" y="404">0.18</text><text x="82" y="294">0.14</text><text x="82" y="184">0.10</text>',
+        "</g>",
+        '<text x="30" y="300" text-anchor="middle" font-size="14" fill="#57606a" transform="rotate(-90 30 300)">base incompletion rate (better finishing &#8595;)</text>',
+        "",
+        '<g stroke="#d0d7de" stroke-width="1" stroke-dasharray="3 5">',
+        '    <line x1="90" y1="510" x2="650" y2="510"/><line x1="90" y1="400" x2="650" y2="400"/><line x1="90" y1="290" x2="650" y2="290"/><line x1="90" y1="180" x2="650" y2="180"/>',
+        "</g>",
+        "",
+        '  <g font-family="sans-serif">',
+    ]
+    for key, label, color, r, anchor, dx, dy in _TEAM_STYLE:
+        ms = sorted(m for m, _ in teams[key])
+        med = statistics.median(ms)
+        rate = sum(c for _, c in teams[key]) / len(teams[key])
+        n = len(teams[key])
+        nlab = f"{n / 1000:.1f}k" if n >= 1000 else str(n)
+        cx, cy = round(x(med)), round(y(rate))
+        tx, ty = cx + dx, cy + dy
+        if anchor == "end":
+            parts.append(
+                f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}"/><text x="{tx}" y="{ty}" font-size="13" fill="#24292f" text-anchor="end">{label} · {nlab}</text>'
+            )
+        else:
+            parts.append(
+                f'    <circle cx="{cx}" cy="{cy}" r="{r}" fill="{color}"/><text x="{tx}" y="{ty}" font-size="13" fill="#24292f">{label} · {nlab}</text>'
+            )
+    parts.extend(
+        [
+            "  </g>",
+            "",
+            '  <g font-size="14" fill="#24292f">',
+            '    <text x="690" y="120" font-weight="bold">How to read this</text>',
+            '    <text x="690" y="142" font-size="13">Right = safer choices.</text>',
+            '    <text x="690" y="160" font-size="13">Down = better finishing.</text>',
+            '    <text x="690" y="178" font-size="13">n per team labeled.</text>',
+            '    <text x="690" y="206" font-weight="bold">Takeaway</text>',
+            '    <text x="690" y="228" font-size="13">City chooses safe</text>',
+            '    <text x="690" y="246" font-size="13">and finishes it. Auckland</text>',
+            '    <text x="690" y="264" font-size="13">plays on the edge and pays.</text>',
+            '    <text x="690" y="282" font-size="13">Perth chooses safe</text>',
+            '    <text x="690" y="300" font-size="13">and still fails: execution.</text>',
+            "  </g>",
+            "</svg>",
+        ]
+    )
+    return "\n".join(parts)
+
+
 def check_all(builders, paths):
     """Rebuild every figure in memory; return paths that drifted."""
     import pathlib
@@ -333,6 +440,7 @@ if __name__ == "__main__":
         "freeze": freeze_schematic,
         "hold": hold_by_zone,
         "choice": choice_shares,
+        "teams": team_fingerprints,
         "l1_median": build_l1_median,
         "l1_tail": build_l1_tail,
         "l1_smallest": build_l1_smallest,
@@ -348,9 +456,10 @@ if __name__ == "__main__":
         "l1_tail": "docs/figs/fig13_freeze_tail.svg",
         "l1_smallest": "docs/figs/fig13_freeze_smallest.svg",
         "l1_unscorable": "docs/figs/fig13_freeze_unscorable.svg",
+        "teams": "docs/figs/fig3_team_fingerprints.svg",
     }
     name = sys.argv[1] if len(sys.argv) > 1 else "retention"
-    # Regen-diff gate: rebuild all nine in memory, fail on drift.
+    # Regen-diff gate: rebuild all ten in memory, fail on drift.
     # Change a pin -> rerun builders -> commit SVGs, same task.
     drifted = check_all(builders, paths) if name == "check" else []
     if drifted:

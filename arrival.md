@@ -186,7 +186,7 @@ environment) not run — moot until the base form earns its slot.
   bump (0.10/0.12 on n=116 each), then falling. Shape holds at
   2x the earlier n; still too weak to refit deciles on.
 - Team fingerprints, first positive cut (SkillCorner 20 matches, targeted
-  receivers, n≈13,000, live pressers): execution spreads 2x — Melbourne
+  receivers, n=14,822, live pressers): execution spreads 2x — Melbourne
   City 0.110 and Western Sydney 0.111 base failure vs Macarthur 0.209
   and Western United 0.200. Decision spreads too: Brisbane attempts
   0.83 s median cushions vs Auckland 0.42 s. Tight-quintile failure

@@ -128,12 +128,9 @@ def test_lolo_deciles_survive():
 
 
 # Per-team ns from the match_teams.json join (reproduce.py logic).
-# fig3/table plot 13,122 per the frozen figure; the pool banks 14,822
-# live rows, all with int outcomes — the 1,700-row gap sits in the
-# figure's unbanked filter, not in pool, join (0 skipped here), or
-# malformation (finals drop would be 2,035, unscorable rows 0), so the
-# banked side is pinned here and the plot n must be recomputed from
-# 14,822, never reused, downstream.
+# fig3 plots all 14,822 via scripts/figures.py (regen-gated); the old
+# 13,122 figure was an unbanked cut and is superseded. The banked side
+# sums to 14,822 here, no rows dropped, no joins missed.
 TEAM_NS = {
     "Adelaide United": 1259,
     "Auckland FC": 2450,

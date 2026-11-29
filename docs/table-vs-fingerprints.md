@@ -1,10 +1,9 @@
 # What the table doesn't care about
 
 Rank predicts whether a pass arrives. It does not predict points.
-Across 13 A-League teams (SkillCorner, n=13,122 plotted passes per the
-frozen figure; team pool banks all 14,822 live rows — join pinned clean
-with 0 skipped, so the gap is figure-side filtering in unbanked code:
-recompute from 14,822, never reuse 13,122): points vs base
+Across 13 A-League teams (SkillCorner, n=14,822 plotted labeled passes
+per the rebuilt fig3; team pool banks all 14,822 live rows, join pinned
+clean with 0 skipped): points vs base
 incompletion correlates −0.26; points vs median cushion −0.23 —
 upstream computations, not recomputable in-repo (12/13 league points
 null; see `data/pooled/league_table.json` note). Neither is worth
