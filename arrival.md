@@ -180,7 +180,18 @@ environment) not run — moot until the base form earns its slot.
   18% at 0.56 s; combined (grid best a=0.0, k=0.005 — near-ballistic)
   strands 1% at 0.63 s. Coulomb-22 wins coverage and timing jointly,
   wrong physics and all. No flight model adopted; measured truth stands
-  for tracking, Coulomb-22 stays the frozen estimator.
+- Presser sprint burst 3.5 m/s² to 8.5 m/s cap: rejected as a
+  description of the consumed population. IDSSE nearest-two runs
+  (n=2,320, `idsse_presser_profile.pkl`): median effective accel 0.55
+  standstill / 0.32 moving, unanimous across all 7 per-match medians
+  against the [2.5, 4.5] bar; sustained-peak p95 6.08 m/s, so the cap
+  is unobserved in the 1 s short-pass window and stays assumed.
+  Typical closers peak at 3.3 m/s — the population mixes committers
+  and positioners (20% move away at the event). Naive medians are not
+  installed: they point the wrong way against the +0.353 s residual
+  yardstick, whose 2 m contest radius accounts for most of it
+  (2 m at 3-6 m/s ≈ 0.3-0.6 s). Radius sweep then latency fit next;
+  the swap decision waits on the corrected yardstick.
 - 7-match measured pool (n=1,160, live pressers, observed times, pooled
   deciles): d1 0.40 falling to d10 0.01, monotone d1→d4 with a d5/d6
   bump (0.10/0.12 on n=116 each), then falling. Shape holds at
