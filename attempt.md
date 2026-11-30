@@ -67,6 +67,18 @@ leads at T=2 and T=4 as well (pass-within-T 0.503/0.806 all receptions,
   are the calibrated ones; the broadcast clock runs on a different
   league's tempo).
 
+## Loop test (nulled)
+
+Hold duration does not propagate across consecutive receptions.
+Zone-demeaned Spearman a.hold → b.hold is +0.044 on 655 controlled
+pairs (+0.129 gap ≤ 5 s); within-zone best is def +0.091, mid and
+att ~0. Fast/slow median split moves only def (+0.48 s) with mid
+and att flat, and per-match correlations scatter around zero
+(−0.126 to +0.009). Pair-derived zone medians reproduce the pinned
+fit exactly (def 2.56, mid 2.24, att 2.68). Banked as
+`idsse_loop_tempo.pkl` (`scripts/loop_tempo_hold.py`). Hold timing
+is conditionally independent given zone — tempo is situational.
+
 ## What the fit banked
 
 Labels, window, and sample behind the calibration above: banked by
