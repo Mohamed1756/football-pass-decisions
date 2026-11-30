@@ -64,6 +64,18 @@ the loop hypothesis predicted tightening after loosening. The 0↔5
 recurrence stays architecture, not evidence — gate 0 describes freezes
 independently from here.
 
+## Marking persistence (Track 3, survived)
+
+Reception-instant proximity carries into the next freeze: marking_dist_m
+at receipt vs next pre_press_m, Pearson r = +0.245 on 655 controlled
+pairs (+0.547 on the 225 gap ≤ 5 s subset), positive in all three zones
+(def +0.298, mid +0.149, att +0.296) and all 7 matches (min +0.132).
+Zero sentinel rows; turnover pairs show little (+0.055). The corpse
+tested the wrong quantity — the +3 s delta with its window contamination
+and Oldham reversion, not the reception-instant proximity. Marking does
+not reset during the hold. Follow-up unfunded: a marking-conditioned
+pre_press table for freeze description (no refit of anything).
+
 ## Sources
 
 IDSSE only for the fit. SkillCorner replicates shape direction,
