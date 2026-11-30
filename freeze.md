@@ -73,13 +73,26 @@ pairs (+0.547 on the 225 gap ≤ 5 s subset), positive in all three zones
 Zero sentinel rows; turnover pairs show little (+0.055). The corpse
 tested the wrong quantity — the +3 s delta with its window contamination
 and Oldham reversion, not the reception-instant proximity. Marking does
-not reset during the hold. Follow-up unfunded: a marking-conditioned
-pre_press table for freeze description (no refit of anything).
+not reset during the hold.
+
+Conditioned table (all 1,159 non-null-pre rows, marking quartiles;
+pinned in `test_marking_press_table`, printed by
+`scripts/table_marking_press.py`):
+
+| marking at receipt (m) | n | mean next pre_press (m) |
+|---|---|---|
+| 0.37–3.23 | 288 | 2.53 |
+| 3.23–5.64 | 291 | 4.36 |
+| 5.64–8.85 | 290 | 6.26 |
+| 8.85–24.81 | 290 | 10.66 |
+
+Read pre_press against the row the marking falls in, not raw.
 
 ## Sources
 
 IDSSE only for the fit. SkillCorner replicates shape direction,
 never pools. 360 excluded (no time axis). Metrica mechanism tests only.
+
 ## Edge
 
 Conditions on the previous pass's ΔS, which conditions on control, arrival, attempting: four selection gates upstream. Transition rates are E[Q | ΔS | controlled | arrived | attempted]. Deployment caveat carries forward: fit on pre-instrument formations drifts once teams optimize for openness — recalibrate on post-deployment sets.

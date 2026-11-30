@@ -141,5 +141,7 @@ contamination, single file). Track 4 reserve. Rest unfunded.
 
 Loop tally: three negatives, one positive. The only surviving
 carryover is reception-instant marking → next-freeze press access.
-Earned follow-up (unfunded): marking-conditioned pre_press table
-for freeze description, no refits.
+Earned follow-up DONE: marking-conditioned pre_press table banked in
+freeze.md, pinned in `test_marking_press_table`, printed by
+`scripts/table_marking_press.py`. Read pre_press against the marking
+row, not raw.
