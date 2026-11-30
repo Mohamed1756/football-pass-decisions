@@ -1,4 +1,4 @@
-"# Loop bets: ranked falsifiable tracks for next-freeze carryover
+# Loop bets: ranked falsifiable tracks for next-freeze carryover
 
 Status: assignment brief + adjudication record. Slices funded below.
 Verified 2026-11-30 against banked pools: all cited keys exist
@@ -18,10 +18,10 @@ Base: 1,152 consecutive within-match pairs (1,159 non-null
 
 | Rank | Track | Claim to break | Y_ctl / Y_turn / Y_gap5,ctl / Y_gap5,turn | MDE (ctl / gap5,ctl) | Data price | Decision |
 |---|---|---|---|---|---|---|
-| 1 | 5 | Bad decisions end there | 655 / 497 / 225 / 227 | 0.109 / 0.185 | 0 MB raw (<1 s) | **FUND (Slice 1)** |
-| 2 | 3 | Marking resets | 655 / 497 / 225 / 227 | 0.109 / 0.185 | 0 MB raw (<1 s) | **FUND (Slice 2)** |
-| 3 | 4 | Tempo is situational | 655 / 497 / 225 / 227 | 0.109 / 0.185 | 0 MB raw (<1 s) | Hold (Reserve) |
-| 4 | 7 | Failures mirror successes | 655 / 497 / 225 / 227 | 0.150 (Δ_grad, asserted) | 0 MB raw (400 MB for pitch ±1) | Hold (Audit) |
+| 1 | 5 | Bad decisions end there | 655 / 497 / 225 / 227 | 0.109 / 0.185 | 0 MB raw (<1 s) | **RAN, NULLED** (`f7502cc`): n_viable 0.038/0.133; best-margin clears levels but 4/7 matches. Regret dies at receipt. |
+| 2 | 3 | Marking resets | 655 / 497 / 225 / 227 | 0.109 / 0.185 | 0 MB raw (<1 s) | **RAN, SURVIVED** (`da28f11`): ctl +0.245, gap5ctl +0.547, all zones/matches positive. Marking persists. |
+| 3 | 4 | Tempo is situational | 655 / 497 / 225 / 227 | 0.109 / 0.185 | 0 MB raw (<1 s) | **RAN, NULLED** (`8f35a9f`): demeaned 0.044, split moves def only. Hold independent given zone. |
+| 4 | 7 | Failures mirror successes | 655 / 497 / 225 / 227 | 0.150 (Δ_grad, asserted) | 0 MB raw (400 MB for pitch ±1) | Hold (Audit — numbers corrected: 414 + 87, not 136) |
 | 5 | 2 | Facing is per-pass | 655 / 497 / 225 / 227 | 0.109 (ΔP≈0.22, n1≈33) | 0 MB raw (<1 s) | Do not fund (n1=58 total) |
 | 6 | 1 | Line-breakers buy room | ~430 / ~320 / ~150 / ~150 | 0.135 / 0.228 | 400 MB raw (~2 min) | Do not fund (raw + confound) |
 | 7 | 6 | Defenses don't adapt | 655 / 497 / 225 / 227 | 0.109 / 0.185 | already pinned | **DISQUALIFIED (corpse)** |
@@ -129,4 +129,16 @@ Fund Slice 1 (Track 5: regret → next affordance; links the Gate-2
 choice puzzle to Gate-0 state, <1 s, zero drops) then Slice 2
 (Track 3: marking → next press; repairs the corpse's window
 contamination, single file). Track 4 reserve. Rest unfunded.
-"
+
+## Scoreboard (adjudicated 2026-11-30, all on main)
+
+| Track | Verdict | Commit | Gate note |
+|---|---|---|---|
+| 5 | NULLED — regret dies at receipt | `f7502cc` | choice.md |
+| 3 | SURVIVED — marking persists (+0.245 / +0.547) | `da28f11` | freeze.md |
+| 4 | NULLED — hold independent given zone | `8f35a9f` | attempt.md |
+
+Loop tally: two negatives, one positive. The only surviving
+carryover is reception-instant marking → next-freeze press access.
+Earned follow-up (unfunded): marking-conditioned pre_press table
+for freeze description, no refits.
