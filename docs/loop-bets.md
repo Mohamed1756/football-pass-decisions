@@ -137,8 +137,9 @@ contamination, single file). Track 4 reserve. Rest unfunded.
 | 5 | NULLED — regret dies at receipt | `f7502cc` | choice.md |
 | 3 | SURVIVED — marking persists (+0.245 / +0.547) | `da28f11` | freeze.md |
 | 4 | NULLED — hold independent given zone | `8f35a9f` | attempt.md |
+| 7 | KILLED AS A DIFFERENCE — failures mirror successes (control band 0.13–0.24; flip load \|D\| = 0.040; pooled turn-load clears but not gap5) | `b92c6e7` | retention.md |
 
-Loop tally: two negatives, one positive. The only surviving
+Loop tally: three negatives, one positive. The only surviving
 carryover is reception-instant marking → next-freeze press access.
 Earned follow-up (unfunded): marking-conditioned pre_press table
 for freeze description, no refits.
