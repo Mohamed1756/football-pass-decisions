@@ -198,7 +198,11 @@ environment) not run — moot until the base form earns its slot.
   lost) and moves the 0.5 m residual away from 0 (0.256 vs 0.100);
   floor sensitivity (0.38) is worse still (0.386). Constants stay,
   relabeled measured-supported: capacity model for the race, not a
-  behavior average.
+  behavior average. Per-defender attribution tried next (Level 1:
+  individuals separate, 0.87–4.25 vs IQR 2.95) and killed at Level 2:
+  leave-one-out lockout means do not spread beyond label-shuffling
+  (permutation p = 0.385, 500 shuffles; `test_presser_loo`). Running
+  styles differ; lockout value doesn't. Attribution stays pooled.
 - 7-match measured pool (n=1,160, live pressers, observed times, pooled
   deciles): d1 0.40 falling to d10 0.01, monotone d1→d4 with a d5/d6
   bump (0.10/0.12 on n=116 each), then falling. Shape holds at
