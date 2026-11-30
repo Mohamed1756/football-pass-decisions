@@ -138,6 +138,21 @@ Labels, window, and sample behind the calibration above:
   Logistic rung lost (NLL 3205 vs null 793); exponential rung won
   (782.6 vs 793.3). Marking-discount rung pending at dNLL ≥ 10.
 
+## Loop audit (Track 7, killed as a difference)
+
+Failures mirror successes. Control gradient at the next freeze is
+0.192 controlled / 0.148 turnover / 0.159 team-flip / 0.141
+same-team — a tight band, no |D| clears 0.15. Choice-load gradient
+transfers on team-flips (0.486 vs 0.527, |D| = 0.040) but not on
+same-team scrambles (0.308): fast releases and second balls give
+the receiver no time to survey the set. The one pooled clearing
+(turnover load |D| = 0.160) does not replicate within 5 s (0.089)
+and inverts in the flip subset — composition, not carryover.
+Banked as `idsse_loop_turnover.pkl`
+(`scripts/loop_turnover_gradient.py`). Structured freezes keep
+their gradients across turnovers; scrambles are the exception,
+described not claimed.
+
 ## Edge
 
 Conditions on arrival, which conditions on attempting: two selection
