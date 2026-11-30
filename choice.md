@@ -157,6 +157,20 @@ recomputes everything (seeded); passer identity rides in the banked
 rows (`passer`, `passer_team`, `passer_id`; 41 ambiguous fallbacks
 excluded, 2 cross-team name collisions kept separate).
 
+## Loop test (nulled)
+
+Regret dies at receipt. Margin regret R_a = max − chosen on 1,160
+full-pitch sets (no negatives; rank-0 choice pays 0) vs the next
+freeze on 1,152 linked pairs (`idsse_loop_regret.pkl`,
+`scripts/loop_regret_affordance.py`): next viable-set size clears
+nothing (ctl Spearman 0.038, gap5ctl 0.133 — both below bar).
+Next rank-0 margin clears the levels (ctl 0.194/0.215,
+gap5ctl 0.407/0.456) but the sign is not portable: 4/7 matches
+positive on controlled pairs (WN1 +0.368, WPY +0.045 against
+WOY −0.158, WQQ −0.014, WOH −0.042). Pooled signal rides
+match-level openness, not carryover. Killed under the pre-registered
+conjunction (levels + ≥5/7 matches + all zones). Gate-2 choice
+scoring stays single-freeze.
 ## Edge
 
 Conditions on the freeze (gate 0 describes it) and precedes arrival
