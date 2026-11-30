@@ -54,7 +54,7 @@ First touch keeps the ball more often with more time after beating the press —
 
 ## Resolution
 
-Three seconds later, defences have usually closed back in — but a quarter to a third of controlled receptions leave more space than they found.
+Three seconds later, defences have usually closed back in — but a quarter to a third of controlled receptions leave more space than they found. And pressure carries across the pass: tight marking at receipt means a tighter next freeze (+0.25, doubling on fast transitions).
 
 <img src="docs/figs/fig9_resolution_heatmap.svg" alt="Press-access change by zone and control">
 
