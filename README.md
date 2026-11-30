@@ -36,7 +36,7 @@ How long the ball sticks: typically just over 2 seconds, with middle-third recep
 
 ## Choice
 
-The safest option gets picked about 4 times in 10; the top two about 7 in 10. Passers facing many similar options pick the safest far less often — dropping from about half to under a tenth.
+The safest option gets picked about 4 times in 10; the top two about 7 in 10. Passers facing many similar options pick the safest far less often — dropping from about half to under a tenth. Skipping safe costs nothing now and buys nothing later: choice rank doesn't predict completion, and margin regret doesn't predict the next freeze.
 
 <img src="docs/figs/fig12_choice_shares.svg" alt="Choice shares by rank, five leagues">
 
