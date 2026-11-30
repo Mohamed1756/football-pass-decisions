@@ -39,6 +39,11 @@ PASS_TURF_ROLLING_DECELERATION_MSS: float = 2.45
 # `idsse_presser_profile.pkl`), but RETAINED: the measured replacement
 # (pooled median 0.37) breaks the pinned gradient shape and moves the
 # 0.5 m residual away from 0 (0.256 vs 0.100; `test_presser_swap`).
+# Individuals separate underneath it (51 eligible defenders, median
+# closing-peak range 0.87-4.25 vs median within-defender IQR 2.95;
+# `idsse_presser_individual.pkl`, `test_presser_individual`): the
+# pooled capacity model stands, per-defender attribution earns a
+# Level-2 LOO pass. Role/system confound untested (needs raw rosters).
 # Capacity model for the race, not a behavior average.
 PRESSER_MAX_BURST_ACCEL_MSS: float = 3.5
 PRESSER_SPRINT_MAX_SPEED_MS: float = 8.5
