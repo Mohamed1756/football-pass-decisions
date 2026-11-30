@@ -12,9 +12,8 @@ def test_resample_linear_midpoint():
     dets = [Detection(0.0, 0.0, 0.0), Detection(0.2, 2.0, 0.0)]
     (seg,) = resample_track(dets, IDENTITY_H)
     assert [p.t_s for p in seg] == pytest.approx([0.0, 0.1, 0.2])
-    assert [(p.x_m, p.y_m) for p in seg] == pytest.approx(
-        [(0.0, 0.0), (1.0, 0.0), (2.0, 0.0)]
-    )
+    assert [p.x_m for p in seg] == pytest.approx([0.0, 1.0, 2.0])
+    assert [p.y_m for p in seg] == pytest.approx([0.0, 0.0, 0.0])
     assert [p.interpolated for p in seg] == [False, True, False]
     assert [p.err_m for p in seg] == pytest.approx([0.5, 0.5 + 8.5 * 0.1, 0.5])
 
@@ -31,7 +30,8 @@ def test_resample_never_extrapolates():
     dets = [Detection(0.05, 0.0, 0.0), Detection(0.15, 2.0, 0.0)]
     (seg,) = resample_track(dets, IDENTITY_H)
     assert [p.t_s for p in seg] == pytest.approx([0.1])
-    assert (seg[0].x_m, seg[0].y_m) == pytest.approx((1.0, 0.0))
+    assert seg[0].x_m == pytest.approx(1.0)
+    assert seg[0].y_m == pytest.approx(0.0)
 
 
 def test_suspect_propagates_to_interpolated():
